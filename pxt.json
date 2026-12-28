@@ -6,7 +6,8 @@
         "radio": "*",
         "microphone": "*",
         "pxt-sonar": "github:microsoft/pxt-sonar#v0.0.6",
-        "MakerBit-LCD1602": "github:1010technologies/pxt-makerbit-lcd1602#v1.8.11"
+        "MakerBit-LCD1602": "github:1010technologies/pxt-makerbit-lcd1602#v1.8.11",
+        "Smart Parking Gate": "github:ali-developer20/smart-parking-gate#a85ec55e128a1da440ab489cf8c594f8245a4831"
     },
     "files": [
         "main.blocks",
