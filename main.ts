@@ -1,17 +1,40 @@
+function closeGate () {
+    pins.digitalWritePin(DigitalPin.P15, 0)
+    pins.digitalWritePin(DigitalPin.P14, 1)
+    basic.pause(500)
+    pins.servoWritePin(AnalogPin.P4, 0)
+    basic.pause(300)
+    pins.digitalWritePin(DigitalPin.P14, 0)
+    pins.digitalWritePin(DigitalPin.P13, 1)
+}
+function openGate () {
+    pins.digitalWritePin(DigitalPin.P13, 0)
+    pins.digitalWritePin(DigitalPin.P14, 1)
+    basic.pause(500)
+    pins.servoWritePin(AnalogPin.P4, 90)
+    pins.digitalWritePin(DigitalPin.P14, 0)
+    pins.digitalWritePin(DigitalPin.P15, 1)
+}
+let vehiclePassed = false
+let gatePhase = 0
 let exitSensor = 0
 let lightValue = 0
 let entryIR = 0
 let distance = 0
+led.enable(false)
 let capacity = 2
 let carsInside = 0
 let availableSpaces = 2
 let gateMode = 0
-let gatePhase = 0
-let vehiclePassed = false
-let darkThreshold = 50
-pins.servoWritePin(AnalogPin.P1, 0)
-basic.showString("READY")
+let vehicleCounted = 0
+pins.servoWritePin(AnalogPin.P4, 0)
+pins.digitalWritePin(DigitalPin.P13, 1)
+pins.digitalWritePin(DigitalPin.P14, 0)
+pins.digitalWritePin(DigitalPin.P15, 0)
+pins.digitalWritePin(DigitalPin.P16, 0)
+pins.digitalWritePin(DigitalPin.P9, 0)
 basic.forever(function () {
+    let darkThreshold = 0
     distance = sonar.ping(
     DigitalPin.P0,
     DigitalPin.P0,
@@ -25,7 +48,7 @@ basic.forever(function () {
         if (distance < 15 && availableSpaces > 0) {
             gateMode = 1
             gatePhase = 1
-            vehiclePassed = false
+            vehiclePassed = 0
         } else if (exitSensor == 1 && carsInside > 0) {
             gateMode = 2
             gatePhase = 1
@@ -50,8 +73,6 @@ basic.forever(function () {
             gatePhase = 3
         }
     }
-})
-basic.forever(function () {
     if (gatePhase == 3) {
         basic.pause(500)
         pins.servoWritePin(AnalogPin.P0, 0)

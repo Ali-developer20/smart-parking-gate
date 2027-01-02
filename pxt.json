@@ -7,7 +7,9 @@
         "microphone": "*",
         "pxt-sonar": "github:microsoft/pxt-sonar#v0.0.6",
         "MakerBit-LCD1602": "github:1010technologies/pxt-makerbit-lcd1602#v1.8.11",
-        "Smart Parking Gate": "github:ali-developer20/smart-parking-gate#a85ec55e128a1da440ab489cf8c594f8245a4831"
+        "Smart Parking Gate": "github:ali-developer20/smart-parking-gate#a85ec55e128a1da440ab489cf8c594f8245a4831",
+        "I2C_LCD1602": "github:makecode-extensions/I2CLCD1620_cn#d6ae67695cf88186827369a61fb77395c6fa093f",
+        "lcd1602": "github:lioujj/pxt-lcd1602#1770789135906fa1679e92991b74ac4cddb488e6"
     },
     "files": [
         "main.blocks",
